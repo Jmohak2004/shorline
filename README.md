@@ -138,7 +138,7 @@ cd web && python3 -m http.server 8000   # → http://localhost:8000
 | `--end <HEIGHT>` | tip | stop early (e.g. `--end 60000` for a 1-minute trial) |
 | `--chunk <N>` / `--concurrency <N>` | 2000 / 4 | blocks per request, parallel requests |
 | `--sample-every <N>` | 1000 | time-series resolution in blocks |
-| `--pools-url <URL>` | zcashexplorer.app (Zebra) | `getblockchaininfo`-style JSON for value pools |
+| `--pools-url <URL>` | zcashexplorer.app (Zebra), then ZecBlock if it fails | `getblockchaininfo`-style JSON for value pools |
 | `--no-pools`, `--no-p2sh-survey`, `--no-lookup` | | skip the cross-check, redeem-script survey or lookup shards |
 | `--top <N>` | 100 | entries per category in `top.json` |
 

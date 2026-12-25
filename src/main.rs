@@ -419,7 +419,10 @@ async fn scan(a: ScanArgs) -> Result<()> {
 
     let meta = report::Meta {
         servers: used,
-        pools_url: a.pools_url.clone(),
+        pools_url: pools_snapshot
+            .as_ref()
+            .map(|p| p.source.clone())
+            .or_else(|| a.pools_url.clone()),
         seconds: started.elapsed().as_secs_f64(),
         top_n: a.top,
         write_lookup: a.lookup,
